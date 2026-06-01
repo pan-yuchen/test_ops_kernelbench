@@ -1,0 +1,39 @@
+# KernelBench Agent Benchmark Configuration
+#
+# Do not commit real API keys. Prefer OPENAI_API_KEY or a local ignored file,
+# for example: configs/config.local.yaml
+
+paths:
+  prompts_kb: prompts_kb
+  prompts_fib: prompts_fib
+  runs_kb: runs
+  runs_fib: runs
+
+agent:
+  # Provider: "claude" for Claude Code, "openai" for OpenAI-compatible APIs.
+  provider: openai
+
+  # Claude Code CLI binary, used by iterative_optimizer.
+  bin: claude
+
+  # Leave api_key empty to read OPENAI_API_KEY from the environment.
+  api_key: ""
+  base_url: https://api.openai.com/v1
+  model: gpt-4.1
+
+  max_tokens: 16384
+  cc_timeout: 1800
+  verify_timeout: 600
+  max_retries: 3
+
+  # iterative_optimizer settings
+  max_optimize_calls: 5
+  target_speedup: 1.0
+
+device:
+  gpu_ids: [0]
+  lock_dir: /tmp/agent_bench_kb_gpu_locks
+  lock_dir_fib: /tmp/agent_bench_fib_gpu_locks
+
+poll_interval: 10
+timeout: 600
